@@ -1,0 +1,18 @@
+{
+  "home": {
+    "title": "Same building. Different number.",
+    "sub": "Six Oakland buildings, the numbers on their doors, and who paid the rent."
+  },
+  "properties": {
+    "title": "What number is on your door?",
+    "sub": "Look up a building by either street number."
+  },
+  "organizations": {
+    "title": "Whose job was it?",
+    "sub": "Each duty, who held it, and what the record shows."
+  },
+  "take-action": {
+    "title": "Get it in writing",
+    "sub": "Letters you can send today, and the offices that take reports."
+  }
+}
