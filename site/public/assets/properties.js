@@ -1,0 +1,3 @@
+const q=document.getElementById('q'),m=document.getElementById('msg'),r=[...document.querySelectorAll('[data-rec]')];
+q.addEventListener('input',()=>{const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;r.forEach(e=>{const t=e.dataset.rec.split(' '),h=w.every(x=>t.some(y=>y.startsWith(x)));e.hidden=!h;n+=h});
+m.textContent=!w.length?'Six buildings from the 2026 lawsuit. Try either number.':n?n+(n===1?' building matches.':' buildings match.'):'No match in the lawsuit. Check the ethics case list below, or send us the address.'});
