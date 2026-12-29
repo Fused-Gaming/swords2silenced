@@ -19,8 +19,16 @@ async function check(name, fn) {
   }
 }
 
-const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+// PROXY_SERVER is for sandboxes where the browser must go through an egress proxy; unset by default.
+const browser = await chromium.launch(
+  process.env.PROXY_SERVER ? { proxy: { server: process.env.PROXY_SERVER } } : {}
+);
+// IGNORE_HTTPS_ERRORS=1 is for sandboxes whose egress proxy re-signs TLS; off by default.
+const ctx = await browser.newContext({
+  viewport: { width: 1280, height: 900 },
+  deviceScaleFactor: 2,
+  ignoreHTTPSErrors: process.env.IGNORE_HTTPS_ERRORS === '1',
+});
 const page = await ctx.newPage();
 const consoleErrors = [];
 page.on('pageerror', (e) => consoleErrors.push(String(e)));
