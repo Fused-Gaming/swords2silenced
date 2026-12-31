@@ -1,0 +1,5 @@
+# Cloudflare Pages project for the Swords to Silenced site.
+# Static pages come from public/; Pages Functions in functions/ add the dynamic routes.
+name = "swords2silenced-site"
+pages_build_output_dir = "public"
+compatibility_date = "2026-01-01"

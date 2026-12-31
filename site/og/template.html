@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG card</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+@font-face{font-family:'Anton';src:local('Anton')}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#FF6B1A}
+#card{width:1200px;height:630px;position:relative;overflow:hidden;background:#FF6B1A;color:#0D0D0D;font-family:Barlow,sans-serif}
+.brand{position:absolute;left:64px;top:48px;display:flex;gap:18px;align-items:center}
+.brand span{font-family:Anton,sans-serif;font-size:36px;line-height:1.05;text-transform:uppercase}
+h1{position:absolute;left:64px;right:64px;top:150px;margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:124px;line-height:1.02;text-transform:uppercase;text-wrap:balance}
+p{position:absolute;left:64px;right:120px;bottom:158px;margin:0;font-size:34px;line-height:1.3;font-weight:700}
+.foot{position:absolute;left:0;right:0;bottom:0;height:92px;background:#0D0D0D;color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;padding:0 64px;font-size:26px;font-weight:700;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="brand">
+    <svg viewBox="0 0 96 140" aria-hidden="true" style="height:70px;width:48px;display:block">
+      <path d="M8 24h80v84H8z" fill="#0D0D0D"></path>
+      <path d="M17 33h22v17H17zM17 61h22v38H17zM57 61h22v38H57z" fill="#FF6B1A"></path>
+      <path d="M57 33h22v17H57z" fill="#FFFFFF"></path>
+      <path d="M0 50h96v11H0z" fill="#0D0D0D"></path>
+      <path d="M43 12h10v40H43z" fill="#0D0D0D"></path>
+      <path d="M41 58h14v56l-7 26-7-26z" fill="#0D0D0D"></path>
+      <path d="M48 0a9 9 0 1 1 0 18a9 9 0 1 1 0-18z" fill="#0D0D0D"></path>
+    </svg>
+    <span>Swords to<br>Silenced</span>
+  </div>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="foot"><span>swordstosilenced.com</span><span>Six buildings · 2026 lawsuit</span></div>
+</div>
+<script>
+(async () => {
+  const key = new URLSearchParams(location.search).get('page');
+  const data = await (await fetch('/pages.json')).json();
+  const page = data[key];
+  if (!page) throw new Error('unknown page ' + key);
+  document.getElementById('title').textContent = page.title;
+  document.getElementById('sub').textContent = page.sub;
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

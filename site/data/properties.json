@@ -1,0 +1,66 @@
+{
+  "source": "Transcribed from the design contract properties.html (data-rec attributes and building cards). Unknown values are null; the design shows them as [placeholders].",
+  "properties": [
+    {
+      "id": "866-mead-avenue",
+      "address": "866 Mead Avenue",
+      "aliases": [],
+      "units": "Three units",
+      "acquired": "July 16, 1998",
+      "parcel": null,
+      "secondNumberFound": false,
+      "searchTerms": ["866", "mead", "avenue"]
+    },
+    {
+      "id": "859-mead-avenue",
+      "address": "859 Mead Avenue",
+      "aliases": ["857 Mead Avenue"],
+      "units": "Four units, including 859A and 857B",
+      "acquired": "February 5, 1998",
+      "parcel": null,
+      "secondNumberFound": true,
+      "searchTerms": ["859", "857", "mead", "avenue"]
+    },
+    {
+      "id": "1051-72nd-avenue",
+      "address": "1051 72nd Avenue",
+      "aliases": ["1055 72nd Avenue"],
+      "units": "About eight units on one parcel",
+      "acquired": "March 2, 1998",
+      "parcel": "041-4146-006",
+      "secondNumberFound": true,
+      "searchTerms": ["1051", "1055", "72nd", "avenue"]
+    },
+    {
+      "id": "845-37th-street",
+      "address": "845 37th Street",
+      "aliases": [],
+      "units": null,
+      "acquired": "April 23, 1998",
+      "parcel": "012-0948-034",
+      "secondNumberFound": false,
+      "noVisibleNumber": true,
+      "searchTerms": ["845", "37th", "street"]
+    },
+    {
+      "id": "910-37th-street",
+      "address": "910 37th Street",
+      "aliases": ["914 37th Street"],
+      "units": null,
+      "acquired": "March 31, 1997",
+      "parcel": "012-0957-007",
+      "secondNumberFound": true,
+      "searchTerms": ["910", "914", "37th", "street"]
+    },
+    {
+      "id": "732-apgar-street",
+      "address": "732 Apgar Street",
+      "aliases": ["730 Apgar Street"],
+      "units": "Three units in property records",
+      "acquired": "September 7, 1994",
+      "parcel": null,
+      "secondNumberFound": true,
+      "searchTerms": ["732", "730", "apgar", "street"]
+    }
+  ]
+}
