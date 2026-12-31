@@ -1,4 +1,41 @@
-# Agent Handoff — 2026-04-30 (continuity documentation + quality gate stabilization)
+# Agent Handoff — 2026-12-31 (Swords to Silenced design site on Cloudflare Pages)
+
+## Status Summary
+
+- **Live site**: https://swordstosilenced.com (zone on the Materialistic Colby account, attached to Pages project `swords2silenced-site`). Pages-dev URL: https://swords2silenced-site.pages.dev
+- **Source**: `site/` in this repo. Design files are in `site/public/` (unchanged markup except added OG/Twitter meta tags on the four pages). Dynamic layer: `site/functions/api/properties.js` plus `site/data/properties.json`. Deployed as an advanced worker (`_worker.js`) built from `functions/`.
+- **Open PR**: #70 (`claude/busy-euler-wofgsd` → `main`). Mergeable, but checks are red (see below). Not merged.
+- **Old PRs**: #46, #52, #54, #60, #69 were closed on request.
+
+## Blockers
+
+1. **Vercel account is blocked** ("Account is blocked."). Account-level, not from this diff. Owner must resolve it.
+2. **Red checks on PR #70** (build, test-and-lint, Lint Code, Coverage Analysis, CodeQL JS). The same suites fail on `main` (e88f745): `design-tokens`, `status.contract`, `next.config.test.js`, `authConfigValidator`. Logs have expired on GitHub, so the CI-runner root cause is unconfirmed. Local lint, format, type-check and build pass.
+3. **Apex CNAME** for `swordstosilenced.com` → `swords2silenced-site.pages.dev` (proxied) was not created. Domain returned 402 `DEPLOYMENT_DISABLED` at last check; the account's Pages/Workers billing or plan status needs checking.
+4. **Design placeholders** still on the live pages: `[CORRECTIONS EMAIL]`, author's disclosure, `[APN]`, `[Unit count]`, `[Add any response to this site.]`, nonprofit/placeholder entries on organizations and take-action, `[Program, agency or nonprofit...]` on property cards.
+
+## Merge Warning
+
+Merging PR #70 into `main` runs `.github/workflows/release.yml` (semantic-release: version bump, changelog, possible GitHub release), `deploy.yml` (Vercel production job, currently blocked), and push-triggered lint/test/codeql on `main`. The repo owner has said no GitHub Actions should be used. Confirm before merging.
+
+## How to Redeploy (no GitHub Actions)
+
+- Local preflight (Docker only): `bash site/scripts/preflight-docker.sh` (static checks + 14 browser checks against `wrangler pages dev`).
+- Rebuild worker: `npx wrangler@4 pages functions build --outdir <dir>` (run in `site/`), then copy `site/public/` plus the built `index.js` as `_worker.js`.
+- Deploy: `npx wrangler@4 pages deploy <dir> --project-name swords2silenced-site --branch main --commit-dirty=true` with `CLOUDFLARE_ACCOUNT_ID=e5bca4ecf78ed5315f606641d1a0654f`.
+- Auth: an OAuth login from `wrangler login --device` lives in a private scratch folder. Do not log out until the owner says so. Cloudflare's API accepts it; the proxy-injected `api.cloudflare.com` secret must not override the Authorization header.
+- OG images: `site/og/` template and fonts. Re-render with `site/scripts/render-og.mjs` in a Playwright container.
+
+## Next Steps
+
+1. Owner decides whether to merge PR #70, knowing release.yml will run on `main`.
+2. Resolve the Vercel account block and the red-check root cause on a CI runner (logs are unavailable here).
+3. Check Materialistic Colby Pages billing, then add the apex CNAME so `swordstosilenced.com` serves the site.
+4. Replace the design placeholders with real content.
+
+---
+
+# Previous Handoff — 2026-04-30 (continuity documentation + quality gate stabilization)
 
 ## Status Summary
 
